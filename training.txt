@@ -1,0 +1,56 @@
+# ezero training state — izvor istine za Colab playground mode
+# Posle svake promene: git add training.txt && git commit && git push
+# Colab ćelija 16 učitava ovaj fajl sa GitHub-a (ne čuva se u notebooku)
+
+# --- Colab ---
+colab_notebook_id=1JVq3fPSzw-YX9QyKALgsXtyDRbJ4GQG4
+colab_mode=playground
+
+# --- HuggingFace ---
+hf_model_repo=debatanjac/ezv5
+hf_dataset=debatanjac/lichess_shards_100k
+
+# --- Run (ćelija 16) ---
+experiment=ezv5_policy_supervised
+run_folder=20260611_130345_ezv5_policy_supervised_BatchReduceLROnPlateau_bs12288_lr1e-03
+scheduler=BatchReduceLROnPlateau
+num_res_blocks=12
+initial_lr=0.001
+epochs=10
+batch_size=12288
+upload_to_hf=true
+
+# --- Resume ---
+# true = učitaj checkpoint (model + optimizer + scheduler), nastavi od resume_epoch+1
+# false = novi run od nule
+resume_enabled=true
+resume_run_folder=20260611_130345_ezv5_policy_supervised_BatchReduceLROnPlateau_bs12288_lr1e-03
+resume_epoch=7
+
+# --- Inference (ćelija 17) ---
+inference_repo=debatanjac/ezv5
+inference_run_folder=20260611_130345_ezv5_policy_supervised_BatchReduceLROnPlateau_bs12288_lr1e-03
+inference_epoch=7
+inference_checkpoint=trained_models/20260611_130345_ezv5_policy_supervised_BatchReduceLROnPlateau_bs12288_lr1e-03/efficientzero_epoch_07.pth
+
+# --- Stockfish benchmark (ćelija 29) ---
+benchmark_games=100
+benchmark_skill=0
+benchmark_time_per_move=0.25
+
+# --- Ćelije: redosled izvršavanja ---
+# trening: 3,4,8,9,10,12,14,15,16
+# benchmark: 3,8,9,10,12,28,17,29
+
+# --- Rezultati benchmarka (ažuriraj ručno ili posle ćelije 29 upload na HF) ---
+benchmark_sahara_run=20260520_170903_12blocks_OneCycleLR_resume_4ep
+benchmark_sahara_epoch=4
+benchmark_sahara_result=55W / 14D / 31L | score 62.0/100 (62.0%)
+
+benchmark_ezv5_run=20260611_130345_ezv5_policy_supervised_BatchReduceLROnPlateau_bs12288_lr1e-03
+benchmark_ezv5_epoch=7
+benchmark_ezv5_result=
+
+# --- Log ---
+last_updated=2026-06-12
+last_action=resume_trening_od_ep07
